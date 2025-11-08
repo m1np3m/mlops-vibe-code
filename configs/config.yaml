@@ -1,0 +1,103 @@
+# AutoML System Configuration
+
+# Data Configuration
+data:
+  # Input data paths
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  features_dir: "data/features"
+
+  # Output paths
+  model_output_dir: "models/autogluon_model"
+  results_dir: "results"
+
+  # Data splitting
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+  stratify: true # Use stratified splitting for classification
+
+  # Data quality
+  drop_constant_features: true
+  drop_high_missing_features: true
+  missing_threshold: 0.5 # Drop features with >50% missing values
+
+# AutoGluon Configuration
+autogluon:
+  # Presets: best_quality, high_quality, good_quality, medium_quality, optimize_for_deployment
+  presets: "best_quality"
+
+  # Time limit in seconds (null for no limit)
+  time_limit: 600 # 10 minutes
+
+  # Evaluation metric (null for auto-detection)
+  # Classification: accuracy, balanced_accuracy, f1, f1_macro, f1_micro, f1_weighted,
+  #                roc_auc, roc_auc_ovo_macro, average_precision, precision, recall, log_loss
+  # Regression: rmse, mae, r2, mse, median_absolute_error, mape
+  eval_metric: null
+
+  # Hyperparameters (null for default)
+  # Options: very_light, light, default, heavy, very_heavy
+  hyperparameters: "very_light"
+
+  # Model types to exclude (list of strings or null)
+  # Available: ['KNN', 'NN_TORCH', 'NN_MXNET', 'GBM', 'CAT', 'XGB', 'RF', 'XT', 'LR', 'AG_AUTOMM']
+  excluded_model_types: ["KNN", "NN_TORCH"]
+
+  # Inference time limit per row (seconds)
+  infer_limit: 0.00005
+
+  # Verbosity level (0-4)
+  # 0: Silent, 1: Errors, 2: Warnings+Info, 3: Detailed, 4: Debug
+  verbosity: 2
+
+  # Use separate validation data for tuning
+  use_tuning_data: true
+
+# Feature Engineering Configuration
+feature_engineering:
+  # Enable feature engineering
+  enabled: true
+
+  # Feature selection
+  feature_selection:
+    enabled: true
+    drop_constant: true
+    drop_high_missing: true
+    missing_threshold: 0.5
+
+# MLflow Configuration
+mlflow:
+  # Tracking URI (file path or server URL)
+  tracking_uri: "http://localhost:1307"
+
+  # Experiment name
+  experiment_name: "automl_experiment"
+
+  # Enable model registry
+  enable_model_registry: true
+
+  # Model name for registry (null for auto-generated)
+  registered_model_name: null
+
+  # Tags for the run
+  tags:
+    framework: "AutoGluon"
+    version: "1.0.0"
+
+# Logging Configuration
+logging:
+  level: "INFO" # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: null # Path to log file (null for console only)
+
+# Visualization Configuration
+visualization:
+  # Generate plots
+  enabled: true
+
+  # Output directory for plots
+  output_dir: "results/plots"
+
+  # Plot formats
+  format: "png"
+  dpi: 150

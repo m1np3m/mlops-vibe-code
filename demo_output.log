@@ -1,0 +1,221 @@
+2025-11-08 10:12:20 - automl_system - INFO - ================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - AutoML Pipeline Started
+2025-11-08 10:12:20 - automl_system - INFO - ================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - Data: data/raw/housing.csv
+2025-11-08 10:12:20 - automl_system - INFO - Target: MedHouseVal
+2025-11-08 10:12:20 - automl_system - INFO - Config: configs/config.yaml
+2025-11-08 10:12:20 - automl_system - INFO - 
+================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - Step 1: Data Loading and Quality Checks
+2025-11-08 10:12:20 - automl_system - INFO - ================================================================================
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Loading data from data/raw/housing.csv
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Loaded data with shape: (20640, 9)
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Performing data quality checks...
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Data shape: (20640, 9)
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Duplicate rows: 0 (0.0%)
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Columns with missing values: 0
+2025-11-08 10:12:20 - automl_system - INFO - Data quality report: {'total_rows': 20640, 'total_columns': 9, 'missing_values': {}, 'duplicate_rows': np.int64(0), 'duplicate_percentage': np.float64(0.0), 'column_types': {'float64': 9}, 'memory_usage_mb': np.float64(1.42), 'columns_with_missing': 0}
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Detecting task type for target column: MedHouseVal
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Detected task type: Regression (3842 unique values)
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Target value distribution:
+MedHouseVal
+5.00001    965
+1.37500    122
+1.62500    117
+1.12500    103
+1.87500     93
+2.25000     92
+3.50000     79
+0.87500     78
+2.75000     65
+1.50000     64
+Name: count, dtype: int64
+2025-11-08 10:12:20 - automl_system - INFO - 
+================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - Step 2: Feature Engineering
+2025-11-08 10:12:20 - automl_system - INFO - ================================================================================
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - Analyzing features...
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - Total features: 8
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - Numeric features: 8
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - Categorical features: 0
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - Datetime features: 0
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - Saved feature metadata to results/feature_metadata.json
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - Performing basic feature selection...
+2025-11-08 10:12:20 - automl_system.feature_engineering - INFO - No features dropped
+2025-11-08 10:12:20 - automl_system - INFO - 
+================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - Step 3: Data Splitting
+2025-11-08 10:12:20 - automl_system - INFO - ================================================================================
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Splitting data: test=0.2, val=0.1
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Split sizes - Train: 14448, Val: 2064, Test: 4128
+2025-11-08 10:12:20 - automl_system.data_loader - INFO - Saved processed data to data/processed
+2025-11-08 10:12:20 - automl_system - INFO - 
+================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - Step 4: MLflow Experiment Tracking Setup
+2025-11-08 10:12:20 - automl_system - INFO - ================================================================================
+2025-11-08 10:12:20 - automl_system.mlflow_tracker - INFO - MLflow tracking URI: ./mlruns
+/home/ad/miniconda3/lib/python3.12/site-packages/mlflow/tracking/_tracking_service/utils.py:140: FutureWarning: Filesystem tracking backend (e.g., './mlruns') is deprecated. Please switch to a database backend (e.g., 'sqlite:///mlflow.db'). For feedback, see: https://github.com/mlflow/mlflow/issues/18534
+  return FileStore(store_uri, store_uri)
+2025-11-08 10:12:20 - automl_system.mlflow_tracker - INFO - Using existing MLflow experiment: automl_experiment
+2025-11-08 10:12:20 - automl_system.mlflow_tracker - INFO - Started MLflow run: housing_price_demo (ID: fe136da649ee41259bc5a200926d9e5e)
+2025-11-08 10:12:20 - automl_system.mlflow_tracker - INFO - Logged 14 parameters to MLflow
+2025-11-08 10:12:20 - automl_system.mlflow_tracker - INFO - Set 4 tags
+2025-11-08 10:12:20 - automl_system - INFO - 
+================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - Step 5: Model Training with AutoGluon
+2025-11-08 10:12:20 - automl_system - INFO - ================================================================================
+2025-11-08 10:12:20 - automl_system - INFO - Training model...
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - ============================================================
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Starting AutoGluon Training
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - ============================================================
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Model output path: models/autogluon_model
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Checking if model path exists: True
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Removing existing model directory: models/autogluon_model
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Model directory removed. Check after removal: False
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Task Type: regression
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Problem Type: regression
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Evaluation Metric: rmse
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Preset: best_quality
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Time Limit: 600 seconds
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Training Data Shape: (14448, 9)
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - Tuning Data Shape: (2064, 9)
+2025-11-08 10:12:20 - automl_system.model_trainer - INFO - 
+Training models...
+Verbosity: 2 (Standard Logging)
+=================== System Info ===================
+AutoGluon Version:  1.4.0
+Python Version:     3.12.2
+Operating System:   Linux
+Platform Machine:   x86_64
+Platform Version:   #167-Ubuntu SMP Wed Sep 17 21:35:53 UTC 2025
+CPU Count:          32
+Memory Avail:       107.22 GB / 125.56 GB (85.4%)
+Disk Space Avail:   3164.71 GB / 3666.45 GB (86.3%)
+===================================================
+Presets specified: ['best_quality']
+Using hyperparameters preset: hyperparameters='zeroshot'
+Setting dynamic_stacking from 'auto' to True. Reason: Enable dynamic_stacking when use_bag_holdout is disabled. (use_bag_holdout=False)
+Stack configuration (auto_stack=True): num_stack_levels=1, num_bag_folds=8, num_bag_sets=1
+DyStack is enabled (dynamic_stacking=True). AutoGluon will try to determine whether the input data is affected by stacked overfitting and enable or disable stacking as a consequence.
+	This is used to identify the optimal `num_stack_levels` value. Copies of AutoGluon will be fit on subsets of the data. Then holdout validation data is used to detect stacked overfitting.
+	Running DyStack for up to 150s of the 600s of remaining time (25%).
+/home/ad/miniconda3/lib/python3.12/site-packages/autogluon/tabular/predictor/predictor.py:1444: UserWarning: Failed to use ray for memory safe fits. Falling back to normal fit. Error: ImportError('ray is required to train folds in parallel for TabularPredictor or HPO for MultiModalPredictor. A quick tip is to install via `pip install "ray>=2.10.0,<2.45.0"`')
+  stacked_overfitting = self._sub_fit_memory_save_wrapper(
+		Context path: "/datadrive/man.pham/experiment/automl_system/models/autogluon_model/ds_sub_fit/sub_fit_ho"
+Running DyStack sub-fit ...
+Beginning AutoGluon training ... Time limit = 150s
+AutoGluon will save models to "/datadrive/man.pham/experiment/automl_system/models/autogluon_model/ds_sub_fit/sub_fit_ho"
+Train Data Rows:    12842
+Train Data Columns: 8
+Tuning Data Rows:    2064
+Tuning Data Columns: 8
+Label Column:       MedHouseVal
+Problem Type:       regression
+Preprocessing data ...
+Using Feature Generators to preprocess the data ...
+Fitting AutoMLPipelineFeatureGenerator...
+	Available Memory:                    109784.81 MB
+	Train Data (Original)  Memory Usage: 0.91 MB (0.0% of available memory)
+	Inferring data type of each feature based on column values. Set feature_metadata_in to manually specify special dtypes of the features.
+	Stage 1 Generators:
+		Fitting AsTypeFeatureGenerator...
+	Stage 2 Generators:
+		Fitting FillNaFeatureGenerator...
+	Stage 3 Generators:
+		Fitting IdentityFeatureGenerator...
+	Stage 4 Generators:
+		Fitting DropUniqueFeatureGenerator...
+	Stage 5 Generators:
+		Fitting DropDuplicatesFeatureGenerator...
+	Types of features in original data (raw dtype, special dtypes):
+		('float', []) : 8 | ['MedInc', 'HouseAge', 'AveRooms', 'AveBedrms', 'Population', ...]
+	Types of features in processed data (raw dtype, special dtypes):
+		('float', []) : 8 | ['MedInc', 'HouseAge', 'AveRooms', 'AveBedrms', 'Population', ...]
+	0.0s = Fit runtime
+	8 features in original data used to generate 8 features in processed data.
+	Train Data (Processed) Memory Usage: 0.91 MB (0.0% of available memory)
+Data preprocessing and feature engineering runtime = 0.02s ...
+AutoGluon will gauge predictive performance using evaluation metric: 'root_mean_squared_error'
+	This metric's sign has been flipped to adhere to being higher_is_better. The metric score can be multiplied by -1 to get the metric value.
+	To change this, specify the eval_metric parameter of Predictor()
+Warning: Exception encountered during DyStack sub-fit:
+	X_val, y_val is not None, but bagged mode was specified. If calling from `TabularPredictor.fit()`, `tuning_data` should be None.
+Default bagged mode does not use tuning data / validation data. Instead, all data (`train_data` and `tuning_data`) should be combined and specified as `train_data`.
+To avoid this error and use `tuning_data` as holdout data in bagged mode, specify the following:
+	predictor.fit(..., tuning_data=tuning_data, use_bag_holdout=True)
+	1	 = Optimal   num_stack_levels (Stacked Overfitting Occurred: False)
+	0s	 = DyStack   runtime |	600s	 = Remaining runtime
+Starting main fit with num_stack_levels=1.
+	For future fit calls on this dataset, you can skip DyStack to save time: `predictor.fit(..., dynamic_stacking=False, num_stack_levels=1)`
+Traceback (most recent call last):
+  File "/datadrive/man.pham/experiment/automl_system/demo_housing.py", line 143, in main
+    run_demo(config_path=args.config)
+  File "/datadrive/man.pham/experiment/automl_system/demo_housing.py", line 85, in run_demo
+    results = run_automl_pipeline(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/datadrive/man.pham/experiment/automl_system/main.py", line 182, in run_automl_pipeline
+    predictor = model_trainer.train(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/datadrive/man.pham/experiment/automl_system/src/model_trainer.py", line 166, in train
+    predictor.fit(**fit_params)
+  File "/home/ad/miniconda3/lib/python3.12/site-packages/autogluon/core/utils/decorators.py", line 31, in _call
+    return f(*gargs, **gkwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ad/miniconda3/lib/python3.12/site-packages/autogluon/tabular/predictor/predictor.py", line 1363, in fit
+    self._fit(ag_fit_kwargs=ag_fit_kwargs, ag_post_fit_kwargs=ag_post_fit_kwargs)
+  File "/home/ad/miniconda3/lib/python3.12/site-packages/autogluon/tabular/predictor/predictor.py", line 1369, in _fit
+    self._learner.fit(**ag_fit_kwargs)
+  File "/home/ad/miniconda3/lib/python3.12/site-packages/autogluon/tabular/learner/abstract_learner.py", line 157, in fit
+    raise AssertionError("Learner is already fit.")
+AssertionError: Learner is already fit.
+
+================================================================================
+AutoML System Demo - California Housing Price Prediction
+================================================================================
+
+This demo will:
+  1. Download the California Housing dataset
+  2. Perform data quality checks and feature analysis
+  3. Train multiple models using AutoGluon
+  4. Evaluate model performance
+  5. Generate visualizations
+  6. Track everything in MLflow
+
+================================================================================
+================================================================================
+Preparing California Housing Dataset
+================================================================================
+Downloading California Housing dataset...
+Dataset shape: (20640, 9)
+Target column: MedHouseVal
+
+First few rows:
+   MedInc  HouseAge  AveRooms  ...  Latitude  Longitude  MedHouseVal
+0  8.3252      41.0  6.984127  ...     37.88    -122.23        4.526
+1  8.3014      21.0  6.238137  ...     37.86    -122.22        3.585
+2  7.2574      52.0  8.288136  ...     37.85    -122.24        3.521
+3  5.6431      52.0  5.817352  ...     37.85    -122.25        3.413
+4  3.8462      52.0  6.281853  ...     37.85    -122.25        3.422
+
+[5 rows x 9 columns]
+
+Dataset statistics:
+             MedInc      HouseAge  ...     Longitude   MedHouseVal
+count  20640.000000  20640.000000  ...  20640.000000  20640.000000
+mean       3.870671     28.639486  ...   -119.569704      2.068558
+std        1.899822     12.585558  ...      2.003532      1.153956
+min        0.499900      1.000000  ...   -124.350000      0.149990
+25%        2.563400     18.000000  ...   -121.800000      1.196000
+50%        3.534800     29.000000  ...   -118.490000      1.797000
+75%        4.743250     37.000000  ...   -118.010000      2.647250
+max       15.000100     52.000000  ...   -114.310000      5.000010
+
+[8 rows x 9 columns]
+
+✅ Dataset saved to: data/raw/housing.csv
+
+================================================================================
+Running AutoML Pipeline
+================================================================================
+
+❌ Demo failed with error: Learner is already fit.
