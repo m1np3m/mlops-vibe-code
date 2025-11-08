@@ -101,3 +101,17 @@ visualization:
   # Plot formats
   format: "png"
   dpi: 150
+
+# Overfitting Analysis Configuration
+overfitting_analysis:
+  enabled: true
+  # Metrics to compare; null -> defaults by task
+  metrics: null
+  # Gap threshold (val - test) above which we flag potential overfitting
+  gap_threshold: 0.05
+  # Number of bootstrap resamples for significance testing
+  n_bootstrap: 200
+  # Analyze top-k models from leaderboard
+  top_k_models: 10
+  # Output directory for reports and plots
+  output_dir: "results/overfitting"

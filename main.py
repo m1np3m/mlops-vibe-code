@@ -18,6 +18,7 @@ from src import (
     ModelTrainer,
     ModelEvaluator,
     MLflowTracker,
+    OverfittingAnalyzer,
     setup_logging,
     ensure_dir,
     load_config,
@@ -317,6 +318,56 @@ def run_automl_pipeline(
     mlflow_tracker.end_run(status="FINISHED")
 
     # ===========================
+    # 9. Overfitting Analysis
+    # ===========================
+    if config.get("overfitting_analysis", {}).get("enabled", False):
+        logger.info("\n" + "=" * 80)
+        logger.info("Step 9: Overfitting Analysis (Validation vs Test)")
+        logger.info("=" * 80)
+
+        oa_cfg = config["overfitting_analysis"]
+        metrics_list = oa_cfg.get("metrics")
+        analyzer = OverfittingAnalyzer(
+            task_type=task_type,
+            metrics=metrics_list,
+            gap_threshold=oa_cfg.get("gap_threshold", 0.05),
+            n_bootstrap=oa_cfg.get("n_bootstrap", 200),
+            random_state=config["data"].get("random_state"),
+            top_k_models=oa_cfg.get("top_k_models", 10),
+        )
+
+        leaderboard = model_trainer.get_leaderboard()
+        results_df = analyzer.analyze(
+            predictor=predictor,
+            leaderboard=leaderboard,
+            val_df=val_data,
+            test_df=test_data,
+            target_column=target_column,
+        )
+
+        # Save reports
+        out_dir = oa_cfg.get("output_dir", f"{config['data']['results_dir']}/overfitting")
+        report_paths = analyzer.save_reports(results_df, out_dir)
+
+        # Plots
+        plot_paths = analyzer.generate_plots(results_df, out_dir)
+
+        # Log to MLflow
+        for p in list(report_paths.values()) + list(plot_paths.values()):
+            mlflow_tracker.log_artifact(p, artifact_path="overfitting")
+
+        # Log summary stats as params
+        try:
+            n_flagged = int(results_df["overfit_flag"].sum())
+            avg_gap = float(results_df["gap"].mean())
+            mlflow_tracker.log_params({
+                "overfit_n_flagged": n_flagged,
+                "overfit_avg_gap": avg_gap,
+            })
+        except Exception:
+            pass
+
+    # ===========================
     # Summary
     # ===========================
     logger.info("\n" + "=" * 80)
@@ -344,6 +395,7 @@ def run_automl_pipeline(
     return {
         "predictor": predictor,
         "metrics": metrics,
+        "overfitting": report_paths if config.get("overfitting_analysis", {}).get("enabled", False) else None,
         "run_id": run_id,
         "task_type": task_type,
     }

@@ -12,6 +12,7 @@ from .model_trainer import ModelTrainer
 from .evaluator import ModelEvaluator
 from .mlflow_tracker import MLflowTracker
 from .utils import setup_logging, ensure_dir, load_config
+from .overfitting_analyzer import OverfittingAnalyzer
 
 __all__ = [
     "DataLoader",
@@ -22,4 +23,5 @@ __all__ = [
     "setup_logging",
     "ensure_dir",
     "load_config",
+    "OverfittingAnalyzer",
 ]

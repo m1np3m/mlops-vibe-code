@@ -230,6 +230,10 @@ After running the pipeline, you'll find:
 - `confusion_matrix_normalized.png` - Normalized confusion matrix
 - `regression_results.png` - Predicted vs Actual + Residuals (regression)
 - `model_comparison.png` - Model performance comparison
+ - `overfitting_gap_bar_<metric>.png` - Validation-Test gap per model (bar)
+ - `overfitting_val_vs_test_<metric>.png` - Validation vs Test scatter
+ - `overfitting_gap_hist_<metric>.png` - Gap distribution histogram
+ - `overfitting_gap_heatmap.png` - Heatmap of gaps across metrics
 
 ### Models Directory (`models/`)
 - Complete AutoGluon model artifacts
@@ -542,3 +546,25 @@ For issues and questions:
 ---
 
 **Happy AutoML-ing! 🚀**
+### Overfitting Analysis
+
+Enable validation vs test gap analysis and significance testing:
+
+```yaml
+overfitting_analysis:
+  enabled: true
+  metrics: ["accuracy", "f1_weighted", "roc_auc"]  # classification default
+  gap_threshold: 0.05
+  n_bootstrap: 200
+  top_k_models: 10
+  output_dir: "results/overfitting"
+```
+
+Outputs:
+- `overfitting_summary.csv|json|md` with val/test per-model scores, gaps, gap%, p-values, and flags.
+- 4 plots under `results/overfitting/` to visualize gaps and generalization.
+
+Interpretation:
+- Gap ≈ 0: Good generalization
+- Gap > 0.05: Potential overfitting (validation better than test)
+- Gap < 0: Validation harder or robust generalization

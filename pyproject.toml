@@ -5,7 +5,6 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "autogluon-tabular[lightgbm]==1.4.1b20251023",
     "matplotlib>=3.4.0",
     "mlflow>=2.0.0",
     "numpy>=1.21.0",

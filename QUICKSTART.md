@@ -95,6 +95,21 @@ autogluon:
   excluded_model_types: ['NN_TORCH', 'KNN']
 ```
 
+### Detect Overfitting (Validation vs Test)
+```yaml
+overfitting_analysis:
+  enabled: true
+  gap_threshold: 0.05
+  n_bootstrap: 200
+  output_dir: "results/overfitting"
+```
+
+Check outputs:
+```bash
+ls results/overfitting/
+cat results/overfitting/overfitting_summary.md
+```
+
 ---
 
 ## 📈 Common Workflows
